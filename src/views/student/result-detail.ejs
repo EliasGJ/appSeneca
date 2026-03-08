@@ -1,0 +1,17 @@
+<%- include('../partials/header', { title }) %>
+<div class="card">
+  <h1><%= detail.attempt.title %></h1>
+  <p>Nota: <strong><%= detail.attempt.score %>/10</strong></p>
+  <p>Aciertos: <%= detail.attempt.correct_answers %>/<%= detail.attempt.total_questions %></p>
+
+  <% detail.answers.forEach((answer, idx) => { %>
+    <div class="card">
+      <strong><%= idx + 1 %>. <%= answer.statement %></strong>
+      <div>Tu respuesta: <span class="badge"><%= answer.selected_option %></span></div>
+      <div>Correcta: <span class="badge"><%= answer.correct_option %></span></div>
+      <div>Resultado: <%= answer.is_correct ? 'Correcta' : 'Incorrecta' %></div>
+      <div>Feedback: <%= answer.resolved_feedback %></div>
+    </div>
+  <% }) %>
+</div>
+<%- include('../partials/footer') %>

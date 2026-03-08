@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %> | Plataforma de Evaluaciones</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <nav class="nav">
+      <div class="container">
+        <a class="brand" href="/">Evaluaciones Online</a>
+        <div class="nav-links">
+          <% if (isAuthenticated) { %>
+            <span class="user-pill"><%= currentUser.fullName %> (<%= currentUser.role %>)</span>
+            <form action="/logout" method="post">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+              <button class="secondary" type="submit">Cerrar sesion</button>
+            </form>
+          <% } else { %>
+            <a href="/login">Login</a>
+            <a href="/register">Registro</a>
+          <% } %>
+        </div>
+      </div>
+    </nav>
+    <a class="button-link home-shortcut" href="/">Volver al inicio</a>
+    <main class="container">
+      <% if (flash) { %>
+        <div class="flash <%= flash.type %>">
+          <% flash.messages.forEach((msg) => { %>
+            <div><%= msg %></div>
+          <% }) %>
+        </div>
+      <% } %>

@@ -1,0 +1,64 @@
+<%- include('../partials/header', { title }) %>
+<div class="card">
+  <h1>Asignar examen</h1>
+  <form method="post" action="/professor/assignments" class="inline-form">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+    <input type="hidden" id="timezoneOffsetMinutes" name="timezoneOffsetMinutes" value="0" />
+
+    <div class="form-group">
+      <label>Test</label>
+      <select name="testId" required>
+        <% tests.forEach((test) => { %>
+          <option value="<%= test.id %>"><%= test.title %> (<%= test.total_questions %> preguntas)</option>
+        <% }) %>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Asignar a</label>
+      <select name="targetType" required>
+        <option value="class">Clase</option>
+        <option value="student">Alumno individual</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Clase destino (si aplica)</label>
+      <select name="classId">
+        <option value="">Seleccionar clase</option>
+        <% classes.forEach((item) => { %>
+          <option value="<%= item.id %>"><%= item.name %></option>
+        <% }) %>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Alumno destino (si aplica)</label>
+      <select name="studentId">
+        <option value="">Seleccionar alumno</option>
+        <% students.forEach((student) => { %>
+          <option value="<%= student.id %>"><%= student.full_name %> - <%= student.email %></option>
+        <% }) %>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Inicio</label>
+      <input type="datetime-local" name="startsAt" required />
+    </div>
+
+    <div class="form-group">
+      <label>Fin</label>
+      <input type="datetime-local" name="endsAt" required />
+    </div>
+
+    <button type="submit">Asignar examen</button>
+  </form>
+</div>
+<script>
+  const timezoneOffsetInput = document.getElementById("timezoneOffsetMinutes");
+  if (timezoneOffsetInput) {
+    timezoneOffsetInput.value = String(new Date().getTimezoneOffset());
+  }
+</script>
+<%- include('../partials/footer') %>

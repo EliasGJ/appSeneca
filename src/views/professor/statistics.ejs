@@ -1,0 +1,77 @@
+<%- include('../partials/header', { title }) %>
+<div class="card">
+  <h1>Estadisticas automaticas</h1>
+  <div class="grid grid-2">
+    <div class="card">
+      <strong>Intentos enviados</strong>
+      <div><%= stats.global.submitted_attempts %></div>
+    </div>
+    <div class="card">
+      <strong>Media global</strong>
+      <div><%= stats.global.mean_score %>/10</div>
+    </div>
+    <div class="card">
+      <strong>Desviacion estandar</strong>
+      <div><%= stats.global.stddev_score %></div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Por test</h2>
+  <% if (stats.byTest.length === 0) { %>
+    <p>No hay datos suficientes.</p>
+  <% } else { %>
+    <table>
+      <thead>
+        <tr>
+          <th>Test</th>
+          <th>Intentos</th>
+          <th>Media</th>
+          <th>Desviacion</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% stats.byTest.forEach((row) => { %>
+          <tr>
+            <td><%= row.title %></td>
+            <td><%= row.submitted_attempts %></td>
+            <td><%= row.mean_score %>/10</td>
+            <td><%= row.stddev_score %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</div>
+
+<div class="card">
+  <h2>Preguntas mas falladas</h2>
+  <% if (stats.hardestQuestions.length === 0) { %>
+    <p>Aun no hay respuestas suficientes para calcular fallos.</p>
+  <% } else { %>
+    <table>
+      <thead>
+        <tr>
+          <th>Test</th>
+          <th>Pregunta</th>
+          <th>Fallos</th>
+          <th>Total respuestas</th>
+          <th>Tasa de fallo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% stats.hardestQuestions.forEach((row) => { %>
+          <tr>
+            <td><%= row.test_title %></td>
+            <td><%= row.statement %></td>
+            <td><%= row.failed_answers %></td>
+            <td><%= row.total_answers %></td>
+            <td><%= row.fail_rate %>%</td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</div>
+<%- include('../partials/footer') %>

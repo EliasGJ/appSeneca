@@ -1,0 +1,31 @@
+<%- include('../partials/header', { title }) %>
+<div class="card">
+  <h1>Mis resultados</h1>
+  <% if (results.length === 0) { %>
+    <p>No has realizado examenes aun.</p>
+  <% } else { %>
+    <table>
+      <thead>
+        <tr>
+          <th>Test</th>
+          <th>Nota</th>
+          <th>Correctas</th>
+          <th>Fecha</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% results.forEach((row) => { %>
+          <tr>
+            <td><%= row.title %></td>
+            <td><%= row.score %>/10</td>
+            <td><%= row.correct_answers %>/<%= row.total_questions %></td>
+            <td><%= new Date(row.submitted_at).toLocaleString() %></td>
+            <td><a class="button-link" href="/student/results/<%= row.assignment_id %>">Ver detalle</a></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</div>
+<%- include('../partials/footer') %>

@@ -1,0 +1,65 @@
+<%- include('../partials/header', { title }) %>
+<h1>Panel del alumno</h1>
+<div class="card">
+  <h2>Notificaciones</h2>
+  <% if (notifications.length === 0) { %>
+    <p>No tienes notificaciones nuevas.</p>
+  <% } else { %>
+    <% notifications.forEach((notification) => { %>
+      <div class="card">
+        <strong><%= notification.title %></strong>
+        <div><%= notification.body %></div>
+        <div><small><%= new Date(notification.created_at).toLocaleString() %></small></div>
+        <% if (!notification.is_read) { %>
+          <form method="post" action="/student/notifications/<%= notification.id %>/read" style="margin-top:0.5rem;">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+            <button class="secondary" type="submit">Marcar como leida</button>
+          </form>
+        <% } %>
+      </div>
+    <% }) %>
+  <% } %>
+</div>
+
+<div class="grid grid-2">
+  <section class="card">
+    <h2>Unirse a clase</h2>
+    <form method="post" action="/student/join-class" class="inline-form">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+      <input type="text" name="accessCode" placeholder="Codigo de clase" required />
+      <button type="submit">Unirme</button>
+    </form>
+
+    <h3>Mis clases</h3>
+    <% if (classes.length === 0) { %><p>No estas en ninguna clase.</p><% } %>
+    <% classes.forEach((item) => { %>
+      <div class="card">
+        <strong><%= item.name %></strong>
+        <div>Profesor: <%= item.professor_name %></div>
+        <div>Codigo: <span class="badge"><%= item.access_code %></span></div>
+      </div>
+    <% }) %>
+  </section>
+
+  <section class="card">
+    <h2>Examenes</h2>
+    <% if (assignments.length === 0) { %><p>No hay examenes asignados.</p><% } %>
+    <% assignments.forEach((exam) => { %>
+      <div class="card">
+        <strong><%= exam.title %></strong>
+        <div>Ventana: <%= new Date(exam.starts_at).toLocaleString() %> - <%= new Date(exam.ends_at).toLocaleString() %></div>
+        <div>Duracion test: <%= exam.duration_minutes %> min</div>
+        <% if (exam.already_submitted) { %>
+          <div class="badge">Ya entregado - Nota: <%= exam.score %>/10</div>
+        <% } else { %>
+          <a class="button-link" href="/student/assignments/<%= exam.id %>/start">Realizar</a>
+        <% } %>
+      </div>
+    <% }) %>
+  </section>
+</div>
+
+<div class="card">
+  <a class="button-link" href="/student/results">Ver todos mis resultados</a>
+</div>
+<%- include('../partials/footer') %>

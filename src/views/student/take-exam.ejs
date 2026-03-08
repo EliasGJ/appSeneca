@@ -1,0 +1,22 @@
+<%- include('../partials/header', { title }) %>
+<div class="card">
+  <h1><%= assignment.title %></h1>
+  <p><%= assignment.description %></p>
+  <p>Tiempo restante del intento: <span id="timer" class="timer" data-end="<%= new Date(effectiveEndAt).getTime() %>">--:--</span></p>
+
+  <form id="exam-form" method="post" action="/student/assignments/<%= assignment.id %>/submit" class="inline-form">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+    <% questions.forEach((question, idx) => { %>
+      <div class="card">
+        <strong><%= idx + 1 %>. <%= question.statement %></strong>
+        <label><input type="radio" name="question_<%= question.id %>" value="A" required /> A) <%= question.option_a %></label>
+        <label><input type="radio" name="question_<%= question.id %>" value="B" required /> B) <%= question.option_b %></label>
+        <label><input type="radio" name="question_<%= question.id %>" value="C" required /> C) <%= question.option_c %></label>
+        <label><input type="radio" name="question_<%= question.id %>" value="D" required /> D) <%= question.option_d %></label>
+      </div>
+    <% }) %>
+    <button type="submit">Entregar examen</button>
+  </form>
+</div>
+<script src="/exam-timer.js"></script>
+<%- include('../partials/footer') %>

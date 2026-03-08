@@ -1,0 +1,83 @@
+<%- include('../partials/header', { title }) %>
+<h1>Panel del profesor</h1>
+<div class="grid grid-2">
+  <section class="card">
+    <h2>Crear clase</h2>
+    <form method="post" action="/professor/classes" class="inline-form">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+      <input type="text" name="name" placeholder="1o DAW - Programacion" required />
+      <button type="submit">Crear clase</button>
+    </form>
+    <h3>Mis clases</h3>
+    <% if (classes.length === 0) { %><p>No hay clases todavia.</p><% } %>
+    <% classes.forEach((item) => { %>
+      <div class="card">
+        <strong><%= item.name %></strong>
+        <div>Codigo: <span class="badge"><%= item.access_code %></span></div>
+        <div>Alumnos: <%= item.total_students %></div>
+        <div class="actions" style="margin-top: 0.5rem;">
+          <a class="button-link" href="/professor/classes/<%= item.id %>/students">Ver alumnos</a>
+          <form method="post" action="/professor/classes/<%= item.id %>/delete">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+            <button class="danger" type="submit">Eliminar</button>
+          </form>
+        </div>
+      </div>
+    <% }) %>
+  </section>
+
+  <section class="card">
+    <h2>Crear test</h2>
+    <form method="post" action="/professor/tests" class="inline-form">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+      <input type="text" name="title" placeholder="Examen tema 1" required />
+      <textarea name="description" placeholder="Descripcion opcional"></textarea>
+      <input type="number" name="durationMinutes" placeholder="Duracion en minutos" min="1" max="240" required />
+      <button type="submit">Crear test</button>
+    </form>
+
+    <h3>Mis tests</h3>
+    <% if (tests.length === 0) { %><p>No hay tests todavia.</p><% } %>
+    <% tests.forEach((test) => { %>
+      <div class="card">
+        <strong><%= test.title %></strong>
+        <div>Duracion: <%= test.duration_minutes %> min</div>
+        <div>Preguntas: <%= test.total_questions %></div>
+        <div class="actions" style="margin-top: 0.5rem;">
+          <a class="button-link" href="/professor/tests/<%= test.id %>">Editar</a>
+          <form method="post" action="/professor/tests/<%= test.id %>/delete">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+            <button class="danger" type="submit">Eliminar</button>
+          </form>
+        </div>
+      </div>
+    <% }) %>
+  </section>
+</div>
+
+<div class="card actions">
+  <a class="button-link" href="/professor/assignments">Asignar examenes</a>
+  <a class="button-link" href="/professor/results">Ver resultados</a>
+  <a class="button-link" href="/professor/statistics">Ver estadisticas</a>
+</div>
+
+<div class="card">
+  <h2>Banco de preguntas reutilizable</h2>
+  <form method="post" action="/professor/question-bank" class="inline-form">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+    <textarea name="statement" placeholder="Enunciado de la pregunta" required></textarea>
+    <input type="text" name="optionA" placeholder="Opcion A" required />
+    <input type="text" name="optionB" placeholder="Opcion B" required />
+    <input type="text" name="optionC" placeholder="Opcion C" required />
+    <input type="text" name="optionD" placeholder="Opcion D" required />
+    <select name="correctOption" required>
+      <option value="A">A</option>
+      <option value="B">B</option>
+      <option value="C">C</option>
+      <option value="D">D</option>
+    </select>
+    <textarea name="feedback" placeholder="Feedback opcional"></textarea>
+    <button type="submit">Guardar en banco</button>
+  </form>
+</div>
+<%- include('../partials/footer') %>
