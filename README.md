@@ -188,6 +188,20 @@ git push -u origin develop
 - `release/vx.y.z`: preparacion de entrega.
 - `hotfix/vx.y.z`: arreglo urgente sobre `main`.
 
+Ramas secundarias por grupo (subidas a GitHub):
+- `feature/equipo-scrum-qa-planificacion-calidad`
+- `feature/equipo-bbdd-node-devops-infra-backend`
+- `feature/equipo-profesor-us01-us07-gestion-docente`
+- `feature/equipo-examen-alumno-us08-us11-flujo-evaluacion`
+- `feature/equipo-datos-seguridad-us12-us16-analitica`
+
+Distribucion de trabajo por rama:
+- `feature/equipo-scrum-qa-planificacion-calidad`: planificacion de sprint, criterios de aceptacion, seguimiento de calidad y revision de PR.
+- `feature/equipo-bbdd-node-devops-infra-backend`: modelo de datos, servicios backend, Docker/Compose y soporte de integracion tecnica.
+- `feature/equipo-profesor-us01-us07-gestion-docente`: gestion de clases, alumnos, tests, asignaciones y resultados del profesor.
+- `feature/equipo-examen-alumno-us08-us11-flujo-evaluacion`: union por codigo, realizacion de examen, limite de tiempo por intento y resultados del alumno.
+- `feature/equipo-datos-seguridad-us12-us16-analitica`: banco de preguntas, estadisticas, feedback, notificaciones y exportacion CSV/PDF, junto con validaciones de seguridad.
+
 ### 6.3 Flujo normal para cada miembro
 1. Actualizar `develop`:
 
